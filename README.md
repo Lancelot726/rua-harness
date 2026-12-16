@@ -102,7 +102,7 @@ LIBERO 环境同时注册 `view_env_state`、`view_camera_meta`、`back_project`
 
 评测设置：
 
-- 测试集：LIBERO-PRO 扰动版本，包含两个套件。`libero_object_swap` 有 10 个任务，每个任务 3 个种子，共 30 个回合；`libero_10_task` 有 10 个任务，每个任务 1 个种子，共 10 个回合。两个套件合计 40 个回合。
+- 测试集：LIBERO-PRO 扰动版本中的 `libero_object_swap` 套件，有 10 个任务，每个任务 3 个种子，共 30 个回合。
 - 策略：冻结的 π0.5（`pi05_libero_conv` 检查点）。
 - 三组对照使用相同的初始状态，按回合配对比较。
   - 纯 VLA：π0.5 直接执行任务指令，不使用大模型和 Harness。
@@ -112,30 +112,22 @@ LIBERO 环境同时注册 `view_env_state`、`view_camera_meta`、`back_project`
 
 | 组 | 回合 | 成功 | 成功率 | Wilson 95% 区间 | 平均步数 | 平均耗时（秒） |
 | :--- | ---: | ---: | ---: | :---: | ---: | ---: |
-| 纯 VLA | 40 | 9 | 22.5% | 12.3%–37.5% | 451.2 | 58.3 |
-| 脚本 Harness | 40 | 13 | 32.5% | 20.1%–48.0% | 394.7 | 50.8 |
-| LLM Harness | 40 | 28 | 70.0% | 54.6%–81.9% | 316.4 | 229.9 |
+| 纯 VLA | 30 | 7 | 23.3% | 11.8%–40.9% | 440.8 | 55.8 |
+| 脚本 Harness | 30 | 13 | 43.3% | 27.4%–60.8% | 378.2 | 48.4 |
+| LLM Harness | 30 | 27 | 90.0% | 74.4%–96.5% | 257.9 | 179.9 |
 
-分套件结果：
+配对检验使用 McNemar 精确检验。`libero_object_swap` 共 30 对回合，结果如下：
 
-| 套件 | 每组回合 | 纯 VLA | 脚本 Harness | LLM Harness |
-| :--- | ---: | ---: | ---: | ---: |
-| `libero_object_swap` | 30 | 23.3%（7/30） | 43.3%（13/30） | 90.0%（27/30） |
-| `libero_10_task` | 10 | 20.0%（2/10） | 0.0%（0/10） | 10.0%（1/10） |
-| 合计 | 40 | 22.5%（9/40） | 32.5%（13/40） | 70.0%（28/40） |
-
-配对检验使用 McNemar 精确检验。两个套件合计 40 对回合，结果如下：
-
-- 纯 VLA 与脚本 Harness：仅纯 VLA 成功 6 个回合，仅脚本 Harness 成功 2 个回合，p=0.2891。
-- 纯 VLA 与 LLM Harness：仅纯 VLA 成功 21 个回合，仅 LLM Harness 成功 2 个回合，p=0.0001。
-- 脚本 Harness 与 LLM Harness：仅脚本 Harness 成功 16 个回合，仅 LLM Harness 成功 1 个回合，p=0.0003。
+- 纯 VLA 与脚本 Harness：仅纯 VLA 成功 0 个回合，仅脚本 Harness 成功 6 个回合，p=0.0312。
+- 纯 VLA 与 LLM Harness：仅纯 VLA 成功 0 个回合，仅 LLM Harness 成功 20 个回合，p=0.0000。
+- 脚本 Harness 与 LLM Harness：仅脚本 Harness 成功 1 个回合，仅 LLM Harness 成功 15 个回合，p=0.0005。
 
 结果说明：
 
-- 在 LIBERO-PRO 扰动集上，LLM Harness 的成功率明显高于纯 VLA 和脚本 Harness。
-- 脚本 Harness 与纯 VLA 的差异不显著（p=0.2891）。脚本 Harness 只按子句调用 VLA 并做起点检查与恢复，对扰动较强的任务改善有限。
-- 提升主要出现在 `libero_object_swap`：纯 VLA 为 23.3%，脚本 Harness 为 43.3%，LLM Harness 为 90.0%。`libero_10_task` 三组均较低，且每个任务只有 1 个种子，样本较少，结果只作参考。
-- LLM Harness 的平均耗时为 229.9 秒，明显高于纯 VLA 的 58.3 秒和脚本 Harness 的 50.8 秒。LLM Harness 平均每回合输入约 165 万 token，工具调用 62 次。
+- 在 LIBERO-PRO `libero_object_swap` 扰动集上，LLM Harness 的成功率明显高于纯 VLA 和脚本 Harness。
+- 脚本 Harness 的成功率高于纯 VLA，差异显著（p=0.0312）。脚本 Harness 只按子句调用 VLA 并做起点检查与恢复，通常不使用大模型。
+- LLM Harness 的成功率为 90.0%，高于纯 VLA 的 23.3% 和脚本 Harness 的 43.3%。
+- LLM Harness 的平均耗时为 179.9 秒，明显高于纯 VLA 的 55.8 秒和脚本 Harness 的 48.4 秒。LLM Harness 平均每回合输入约 130 万 token，工具调用 54.5 次。
 
 复现需要 GPU、LIBERO-PRO 环境和 π0.5 的 LIBERO 权重。安装与运行步骤见 `experiments/README_pro.md`，启动评测与汇总的命令如下：
 

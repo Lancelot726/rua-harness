@@ -64,8 +64,8 @@
 | 脚本 harness | 40 | 13 | 32.5% | [20.1%, 48.0%] | 394.7 | 50.8 |
 | LLM harness | 40 | 28 | 70.0% | [54.6%, 81.9%] | 316.4 | 229.9 |
 
-- vla_vs_scripted：配对 40 对，6 个回合仅 vla 成功，2 个回合仅 scripted 成功，McNemar 精确检验 p=0.2891。
-- vla_vs_harness：配对 40 对，21 个回合仅 vla 成功，2 个回合仅 harness 成功，McNemar 精确检验 p=0.0001。
-- scripted_vs_harness：配对 40 对，16 个回合仅 scripted 成功，1 个回合仅 harness 成功，McNemar 精确检验 p=0.0003。
+- vla_vs_scripted：配对 40 对，2 个回合仅 vla 成功，6 个回合仅 scripted 成功，McNemar 精确检验 p=0.2891。
+- vla_vs_harness：配对 40 对，2 个回合仅 vla 成功，21 个回合仅 harness 成功，McNemar 精确检验 p=0.0001。
+- scripted_vs_harness：配对 40 对，1 个回合仅 scripted 成功，16 个回合仅 harness 成功，McNemar 精确检验 p=0.0003。
 
 说明：harness 组若出现接口错误（如余额不足），该回合写入 planner_error，不计入统计。

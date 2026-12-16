@@ -56,9 +56,9 @@
 
 | 配对 | 对数 | 仅前组成功 | 仅后组成功 | p 值 |
 | :--- | ---: | ---: | ---: | ---: |
-| 纯 VLA 与脚本 Harness | 40 | 6 | 2 | 0.2891 |
-| 纯 VLA 与 LLM Harness | 40 | 21 | 2 | 0.0001 |
-| 脚本 Harness 与 LLM Harness | 40 | 16 | 1 | 0.0003 |
+| 纯 VLA 与脚本 Harness | 40 | 2 | 6 | 0.2891 |
+| 纯 VLA 与 LLM Harness | 40 | 2 | 21 | 0.0001 |
+| 脚本 Harness 与 LLM Harness | 40 | 1 | 16 | 0.0003 |
 
 纯 VLA 与脚本 Harness 的差异不显著，p=0.2891。纯 VLA 与 LLM Harness、脚本 Harness 与 LLM Harness 的差异都显著，p 值分别为 0.0001 和 0.0003。
 
@@ -66,12 +66,12 @@
 
 | 套件 | 配对 | 对数 | 仅前组成功 | 仅后组成功 | p 值 |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| libero_object_swap | 纯 VLA 与脚本 Harness | 30 | 6 | 0 | 0.0312 |
-| libero_object_swap | 纯 VLA 与 LLM Harness | 30 | 20 | 0 | 0.0000 |
-| libero_object_swap | 脚本 Harness 与 LLM Harness | 30 | 15 | 1 | 0.0005 |
-| libero_10_task | 纯 VLA 与脚本 Harness | 10 | 0 | 2 | 0.5000 |
-| libero_10_task | 纯 VLA 与 LLM Harness | 10 | 1 | 2 | 1.0000 |
-| libero_10_task | 脚本 Harness 与 LLM Harness | 10 | 1 | 0 | 1.0000 |
+| libero_object_swap | 纯 VLA 与脚本 Harness | 30 | 0 | 6 | 0.0312 |
+| libero_object_swap | 纯 VLA 与 LLM Harness | 30 | 0 | 20 | 0.0000 |
+| libero_object_swap | 脚本 Harness 与 LLM Harness | 30 | 1 | 15 | 0.0005 |
+| libero_10_task | 纯 VLA 与脚本 Harness | 10 | 2 | 0 | 0.5000 |
+| libero_10_task | 纯 VLA 与 LLM Harness | 10 | 2 | 1 | 1.0000 |
+| libero_10_task | 脚本 Harness 与 LLM Harness | 10 | 0 | 1 | 1.0000 |
 
 ## 五、结果说明
 
